@@ -3,4 +3,18 @@
 @theme {
   --font-sans: var(--font-inter);
   --font-mono: var(--font-fira-mono);
+
+  --color-background: #0B0E14;
+  --color-surface: #111722;
+  --color-elevated-surface: #151D2A;
+  --color-border-color: #222C3B;
+  
+  --color-primary: #6EA8FF;
+  --color-secondary: #E8EDF5;
+  --color-tertiary: #D4DCE8;
+  --color-gray: #8995A8;
+  --color-gray-light: #A6B1C1;
+
+  --color-success: #5BD6B0;
+  --color-warning: #EAB96B;
 }

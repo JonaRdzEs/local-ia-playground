@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Fira_Code } from "next/font/google";
 import "../globals.css";
+import { Topbar, MobileMenu, Sidebar } from "@/components/ui";
 
 const interSans = Inter({
   variable: "--font-inter",
@@ -23,8 +24,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${interSans.variable} ${firaMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full bg-background">
+        <div className="md:flex">
+          <Topbar className="md:hidden" rightComponent={<MobileMenu />} />
+          <Sidebar />
+          <section>
+            {children}
+          </section>
+        </div>
+        
+      </body>
     </html>
   );
 }
-
