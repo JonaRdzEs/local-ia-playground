@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Fira_Code } from "next/font/google";
 import "../globals.css";
 import { Topbar, MobileMenu, Sidebar } from "@/components/ui";
+import { MessageAI } from "@/components/icons";
 
 const interSans = Inter({
   variable: "--font-inter",
@@ -19,6 +20,15 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+
+  const sidebarLinks = [
+    {
+      name: "Playground",
+      path: "/playground",
+      icon: <MessageAI />
+    },
+  ];
+
   return (
     <html
       lang="en"
@@ -26,8 +36,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full bg-background">
         <div className="md:flex">
-          <Topbar className="md:hidden" rightComponent={<MobileMenu />} />
-          <Sidebar />
+          <Topbar className="md:hidden" rightComponent={<MobileMenu links={sidebarLinks} />} />
+          <Sidebar links={sidebarLinks} />
           <section>
             {children}
           </section>
