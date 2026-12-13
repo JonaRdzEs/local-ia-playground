@@ -38,7 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="md:flex">
           <Topbar className="md:hidden" rightComponent={<MobileMenu links={sidebarLinks} />} />
           <Sidebar links={sidebarLinks} />
-          <section>
+          <section className="w-full">
             {children}
           </section>
         </div>

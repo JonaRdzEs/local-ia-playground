@@ -3,3 +3,8 @@ export interface SidebarLink {
   path: string;
   icon?: React.ReactElement;
 }
+
+export interface ChatMessage {
+  role: string; //"user" | "assistant",
+  content: string;
+}
